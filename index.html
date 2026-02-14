@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's day</title>
+    <style>
+        body {
+            /* Replace 'background.jpg' with your actual background image file */
+            background: url('background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Georgia', serif;
+            text-align: center;
+            margin: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Overlay to make text readable if the background is busy */
+        .overlay {
+            background: rgba(255, 255, 255, 0.2); 
+            min-height: 100vh;
+            width: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: #ff1b6b;
+            margin-top: 40px;
+            text-shadow: 3px 3px 10px white, 0 0 15px rgba(255,27,107,0.5);
+        }
+
+        /* Cupids on the sides */
+        .cupid {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 200px; /* Adjust based on your image size */
+            z-index: 5;
+            pointer-events: none; /* So they don't block clicks */
+        }
+        .cupid-left { left: 20px; }
+        .cupid-right { right: 20px; }
+
+        .envelope-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 100px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 10;
+        }
+
+        .envelope {
+            width: 220px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .envelope:hover {
+            transform: scale(1.15) translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 27, 107, 0.4);
+        }
+
+        /* Modal / Message Reveal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .modal-content {
+            background: #fffafa;
+            padding: 40px;
+            border-radius: 25px;
+            max-width: 500px;
+            width: 85%;
+            position: relative;
+            border: 4px solid #ff1b6b;
+            box-shadow: 0 0 40px rgba(255, 27, 107, 0.6);
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 35px;
+            cursor: pointer;
+            color: #ff1b6b;
+        }
+
+        /* Animated Hearts */
+        .heart {
+            position: fixed;
+            top: -10px;
+            color: #ff4d6d;
+            font-size: 20px;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="overlay">
+    <img src="cupid_left.png" class="cupid cupid-left" alt="">
+    <img src="cupid_right.png" class="cupid cupid-right" alt="">
+
+    <h1>Happy Valentine's Day</h1>
+
+    <div class="envelope-container">
+        <img src="envelope1.jpg" alt="Letter 1" class="envelope" onclick="openLetter(1)">
+        <img src="envelope2.jpg" alt="Letter 2" class="envelope" onclick="openLetter(2)">
+        <img src="envelope3.jpg" alt="Letter 3" class="envelope" onclick="openLetter(3)">
+    </div>
+</div>
+
+<div id="letterModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeLetter()">&times;</span>
+        <h2 id="letterTitle" style="color: #ff1b6b; font-size: 2rem;"></h2>
+        <hr style="border: 0; border-top: 1px solid #ffccd5; margin-bottom: 20px;">
+        <p id="letterText" style="line-height: 1.8; font-size: 1.2rem; color: #444;"></p>
+    </div>
+</div>
+
+<script>
+    const messages = {
+        1: { title: "To My Love", text: "Happy valentine's day my love, first I am really sorry for being late, it will never happen again. I love you so much my love. You are the best thing that ever happened to me and I am really lucky to have you in life. You are not just a blessing but you are everything all I could ever ask for. You are really the most beautiful girl to ever exist and the only one I love. You know I will love you forever no matter what, because you are my precious girl. I am gonna say that you are the love of my life, the only woman I do love and I truly want forever in my life. You are my sweetheart and you make everything beautiful." },
+            2: { title: "A little letter", text: "For the woman I love and keep falling in love every single day, I honestly don’t think there’s a word in the dictionary that quite captures how perfect you are. It’s in the way you laugh, the way your eyes light up when you're happy, and even the tiny, adorable habits you don't think I notice, I love all of it. You have carved out a place in my heart that belongs to nobody else, a space filled with love and affection and every dream I have for us. You don't just have a space but you are my heart. You aren't just a part of my life, you are the best part of it. Happy Valentine’s Day, my beautiful girl. You deserve the world baby, all of my love and affection and I will make sure that I pour out all of the love I have but you know clearly that it's never gonna end." },
+            3: { title: "Love", text: "I love you so much Darling, you know I will always and always love you without stopping. You are my precious girl, my precious baby and I am ready to spend my whole life with you. You and me together forever and nobody can tear us apart. You are my sweetheart and hey, you know I am always here for you? One day we will get married and we will have two beautiful daughter just like you. It's not just valentines but I am wishing to have a beautiful life with you. And again happy Valentine's day" }
+    };
+
+    function openLetter(num) {
+        document.getElementById('letterTitle').innerText = messages[num].title;
+        document.getElementById('letterText').innerText = messages[num].text;
+        document.getElementById('letterModal').style.display = 'flex';
+    }
+
+    function closeLetter() {
+        document.getElementById('letterModal').style.display = 'none';
+    }
+
+    // Floating Hearts Logic
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+        heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+        heart.style.opacity = Math.random();
+        document.body.appendChild(heart);
+
+        setTimeout(() => { heart.remove(); }, 6000);
+    }
+
+    setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
